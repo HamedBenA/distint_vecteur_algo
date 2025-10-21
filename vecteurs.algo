@@ -1,0 +1,94 @@
+PROCEDURE dot_product(v1,v2,ps)
+VAR
+ i:INTEGER  
+BEGIN
+    ps=0;
+    FOR i FROM 1 TO v1  DO
+       ps = ps+v1[i]*v2[i]
+    END_FOR
+END
+
+ALGORITHM Produit_en_points
+VAR
+   k,i,j: INTEGER;
+   ps:FLOAT;
+   v1 : ARRAY_OF INTEGER[taille];
+   v2 : ARRAY_OF INTEGER[taille];
+BEGIN       
+            Write("entrer le nombre de paires de vecteur:")
+             Read(n)
+
+         FOR k FROM 1 TO n DO
+             Write("entrer la taille  de vecteur:")
+             Read(taille)
+           FOR i FROM 1 TO taille DO
+           Write("v1[",i,"]=")
+            Read(v1[i])
+           END_FOR
+             FOR j FROM 1 TO ntaille DO
+           Write("v2[",j,"]=")
+            Read(v1[j])
+           END_FOR
+           appeler dot_product(v1,v2,ps)
+            IF (ps=0) THEN
+                Write("les vecteurs ",k,"sont orthogonaux")
+                
+            ELSE
+                Write("les vecteurs ",k,"ne sont pas orthogonaux")
+              
+            END_IF
+
+        END_FOR
+
+
+END
+
+
+
+
+FUNCTION dot_product(v1,v2) : FLOAT,
+VAR
+  ps:FLOAT;
+  i:INTEGER*
+BEGIN
+   ps=0;
+   FOR i FROM 1 TO v1.lenght  DO
+    ps=ps+v1[i*v2[i]];
+   END_FOR
+   return ps
+END
+
+
+ALGORITHM Produit_en_points
+VAR
+   k,i,j: INTEGER;
+   ps:FLOAT;
+   v1 : ARRAY_OF INTEGER[taille];
+   v2 : ARRAY_OF INTEGER[taille];
+BEGIN
+             Write("entrer le nombre de paires de vecteur:")
+             Read(n)
+         FOR k FROM 1 TO n DO
+             Write("entrer la taille  de vecteur:")
+             Read(taille)
+           FOR i FROM 1 TO taille DO
+           Write("v1[",i,"]=")
+            Read(v1[i])
+           END_FOR
+             FOR j FROM 1 TO ntaille DO
+           Write("v2[",j,"]=")
+            Read(v1[j])
+           END_FOR
+            ps=dot_product(v1,v2)
+             IF (ps=0) THEN
+                Write("les vecteurs ",k,"sont orthogonaux")
+                
+            ELSE
+                 Write("les vecteurs ",k,"ne sont pas orthogonaux")
+              
+            END_IF
+
+        END_FOR
+
+
+END

@@ -1,0 +1,51 @@
+ALGORITHM element_distincs
+VAR
+   n1,n2,i,j,K,l:INTEGER;
+   sum:INTEGER:=0;
+   set1 : ARRAY_OF INTEGER[50];
+   set1 : ARRAY_OF INTEGER[50];
+BEGIN
+// input
+//lire le premier tableau 
+    Write("Donner la taille du premier tableau:")
+   Read(n1)
+FOR i FROM 0 TO n1-1  DO
+    Write("Donner les élement du premier tableau:")
+   Read(set1[i])
+END_FOR
+// lire le deuxième tableau   
+ Write("Donner la taille du deuxième tableau:")
+   Read(n2)
+FOR i FROM 0 TO n2-1  DO
+    Write("Donner les élement du deuxième tableau:")
+   Read(set2[i])
+END_FOR
+// tratiement
+// la premier boucle (2 boucle imbriqués) cherche les élément distint du set1 par rapport set2
+FOR K FROM 0 TO (n1-1)   DO
+   trouv:=FALSE;
+   FOR l FROM 0 TO (n2-1)   DO
+    IF (set1[K]=set2[1]) THEN
+        trouv=TRUE
+    END_IF
+   END_FOR
+   IF (trouv = FALSE) THEN
+    sum:=sum + set1[K] ;
+      END_IF
+END_FOR
+
+FOR K FROM 0 TO (n2-1)   DO
+   trouv:=FALSE;
+   FOR l FROM 0 TO (n1-1)   DO
+    IF (set2[K]=set1[1]) THEN
+        trouv=TRUE
+    END_IF
+   END_FOR
+   IF (trouv = FALSE) THEN
+    sum:=sum + set2[K] ;
+      END_IF
+END_FOR
+// output
+ Write("la somme des element distincts est ",sum)
+
+END
